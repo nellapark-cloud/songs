@@ -566,7 +566,7 @@ const PINNED = [
   { id:'AOKm2ypB5cM', title:'아버지의 노래' },
   { id:'xnED6G_gqJg', title:'생기를 부으소서' },
   { id:'L7qn9_TReu8', title:'나의 사랑 나의 예수' },
-  { id:'NvLXvf-1q2I', title:'I come to You, Lord' },
+  { id:'NvLXvf-1q2I', title:'I come to You, Lord', duet:'전선아(옥합)' },
   { id:'UDV4QtVf0qE', title:'바울의 축복' },
   { id:'piB-61B5X9M', title:'Song Of Father' },
   { id:'BPy3ObCwa2k', title:'용서' },
@@ -631,7 +631,7 @@ let player=null, ready=false, songs=[], order=[], cur=0, playing=false, started=
 let shuffle=false, repeat='all', hist=[];
 try { shuffle = localStorage.getItem('songs.shuffle')==='1'; repeat = localStorage.getItem('songs.repeat') || 'all'; } catch(e){}
 
-function subOf(s){ const a = s.album; return a ? a.title + (a.year ? ' · ' + a.year : '') : 'The Songs'; }
+function subOf(s){ const a = s.album; const base = a ? a.title + (a.year ? ' · ' + a.year : '') : 'The Songs'; return s.duet ? s.duet + '과 듀엣 · ' + base : base; }
 
 function buildShelf(){
   const sh = $('shelf'); sh.innerHTML = '';
@@ -754,7 +754,7 @@ async function loadSongs(){
   songs = ids.map((id, i) => {
     const p = PINNED.find(x => x.id === id);
     const title = p ? p.title : '';
-    return { id, pinned:!!p, own:!!(p&&p.own), badge:p&&p.badge, title: title || '…', album: title ? albumOf(title) : null };
+    return { id, pinned:!!p, own:!!(p&&p.own), badge:p&&p.badge, duet:p&&p.duet, title: title || '…', album: title ? albumOf(title) : null };
   });
   buildShelf(); buildFilter(); buildList();
   await Promise.all(songs.map(async s => {
@@ -801,7 +801,7 @@ $('npBar').addEventListener('click', e => {
 });
 $('play').innerHTML = PLAY_I('#FFFFFF'); $('dPlay').innerHTML = PLAY_I('#FFFFFF'); $('fPlay').innerHTML = PLAY_I('#FFFFFF').replace(/18/g,'26');
 jacket($('npJk'), ALBUMS[0]);
-songs = PINNED.map(p => ({ id:p.id, pinned:true, own:!!p.own, badge:p.badge, title:p.title, album:albumOf(p.title) }));
+songs = PINNED.map(p => ({ id:p.id, pinned:true, own:!!p.own, badge:p.badge, duet:p.duet, title:p.title, album:albumOf(p.title) }));
 buildShelf(); buildFilter(); buildList();
 
 // 앨범 좌우 버튼
