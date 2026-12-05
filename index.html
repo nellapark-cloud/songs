@@ -390,8 +390,12 @@ body.playing .mq .trk{animation-duration:36s}
 
 /* albums */
 .album .jk{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,opacity .2s}
-.album:hover .jk{opacity:1;transform:translateY(-6px);box-shadow:0 16px 28px -14px rgba(0,0,0,.45)}
-.album.on .jk{box-shadow:0 0 0 2px var(--accent),0 16px 28px -14px rgba(0,0,0,.4)}
+.album .jk{box-shadow:0 0 0 1px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.06),0 10px 22px -10px rgba(0,0,0,.32)}
+.album:hover .jk{opacity:1;transform:translateY(-6px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 4px 8px rgba(0,0,0,.08),0 22px 34px -14px rgba(0,0,0,.45)}
+.album.on .jk{box-shadow:0 0 0 2px var(--accent),0 10px 22px -10px rgba(0,0,0,.35)}
+.shelf{padding:8px 0 22px;margin:-8px 0 -18px}
+.row .jk,.dock .jk{box-shadow:0 0 0 1px rgba(0,0,0,.08),0 2px 6px -2px rgba(0,0,0,.25)}
+.player .np-jk{box-shadow:0 0 0 1px rgba(0,0,0,.08),0 6px 14px -6px rgba(0,0,0,.35)}
 .album b{transition:color .2s}.album:hover b{color:var(--accent)}
 
 /* tracks */
