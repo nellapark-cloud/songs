@@ -795,7 +795,7 @@ function render(){
   $('npTitle').textContent = s.title; $('npSub').textContent = subOf(s);
   $('dTitle').textContent = s.title; $('dSub').textContent = subOf(s);
   $('fTitle').textContent = s.title; $('fSub').textContent = subOf(s);
-  $('dock').classList.toggle('show', started);
+  $('dock').classList.toggle('show', started || window.heroOut === true);
   [...$('tl').children].forEach(r => {
     const i = +r.dataset.i, on = i===cur && started;
     r.classList.toggle('on', on);
@@ -1025,6 +1025,16 @@ addEventListener('scroll', () => hdr.classList.toggle('solid', scrollY > 30), { 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.12 });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
+
+// 히어로 플레이어가 화면에서 벗어나면 하단 미니 플레이어를 항상 표시
+(function(){
+  const hp = document.querySelector('.hero .player');
+  if (!hp) return;
+  new IntersectionObserver(es => es.forEach(e => {
+    window.heroOut = !e.isIntersecting && e.boundingClientRect.top < 0;
+    $('dock').classList.toggle('show', started || window.heroOut);
+  }), { threshold:0 }).observe(hp);
+})();
 // ── motion ──
 (function(){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
